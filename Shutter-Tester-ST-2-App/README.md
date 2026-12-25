@@ -6,6 +6,18 @@ Current version: **0.9.0**. The Windows installer is distributed through [GitHub
 
 ---
 
+## Screenshots
+
+| Main window — measurement session | Report Style editor |
+|---|---|
+| <img src="docs/screenshots/1.png" width="480" alt="Main window with measurement results and detail charts"> | <img src="docs/screenshots/2.png" width="480" alt="Report Style editor with report and chart previews"> |
+
+| Measurement report | Measurement charts in report |
+|---|---|
+| <img src="docs/screenshots/3.png" width="480" alt="Measurement report page"> | <img src="docs/screenshots/4.png" width="480" alt="Measurement charts embedded in the report"> |
+
+---
+
 ## Features
 
 - **Device Connection** — auto-detect available COM ports, connect/disconnect, and monitor connection status in the status bar; detects an unplugged cable while connected.
