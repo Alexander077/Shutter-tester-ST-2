@@ -15,7 +15,33 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 #include "mainwindow.h"
+#include <QAbstractSpinBox>
 #include <QApplication>
+#include <QComboBox>
+#include <QEvent>
+
+namespace {
+
+// The mouse wheel must not change combo boxes and spin boxes anywhere in the
+// application: the user has to focus the field and pick a value explicitly.
+class WheelGuard : public QObject
+{
+public:
+    using QObject::QObject;
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (event->type() == QEvent::Wheel
+            && (qobject_cast<QComboBox *>(watched) || qobject_cast<QAbstractSpinBox *>(watched))) {
+            event->ignore();
+            return true;
+        }
+        return QObject::eventFilter(watched, event);
+    }
+};
+
+} // namespace
 
 int main(int argc, char *argv[])
 {
@@ -23,6 +49,10 @@ int main(int argc, char *argv[])
     app.setOrganizationName("ShutterTester");
     app.setOrganizationDomain("shuttertester.com");
     app.setApplicationName("ST-2 App");
+    app.setApplicationVersion("0.9.0");
+
+    WheelGuard wheelGuard;
+    app.installEventFilter(&wheelGuard);
 
     MainWindow w;
     w.show();

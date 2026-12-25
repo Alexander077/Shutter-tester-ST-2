@@ -53,6 +53,9 @@
            </item>
            <item row="0" column="1">
             <widget class="QLineEdit" name="cameraModelField">
+             <property name="toolTip">
+              <string>Camera model included in the report header</string>
+             </property>
              <property name="placeholderText">
               <string>Enter model</string>
              </property>
@@ -67,6 +70,9 @@
            </item>
            <item row="1" column="1">
             <widget class="QLineEdit" name="serialNumberField">
+             <property name="toolTip">
+              <string>Camera serial number included in the report header</string>
+             </property>
              <property name="placeholderText">
               <string>Enter serial</string>
              </property>
@@ -133,32 +139,18 @@
            <item row="5" column="1">
             <widget class="QComboBox" name="runsPerSpeedComboBox"/>
            </item>
-           <item row="6" column="0">
-            <widget class="QLabel" name="labelAcceptanceThreshold">
-             <property name="text">
-              <string>Acceptance Threshold:</string>
-             </property>
-            </widget>
-           </item>
-           <item row="6" column="1">
-            <widget class="QComboBox" name="acceptanceThresholdCombo">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-            </widget>
-           </item>
-           <item row="7" column="0" colspan="2">
+           <item row="6" column="0" colspan="2">
             <widget class="QLabel" name="labelNotes">
              <property name="text">
               <string>Notes:</string>
              </property>
             </widget>
            </item>
-           <item row="8" column="0" colspan="2">
+           <item row="7" column="0" colspan="2">
             <widget class="QTextEdit" name="notesTextEdit">
+             <property name="toolTip">
+              <string>Free-form notes included in the report</string>
+             </property>
              <property name="maximumSize">
               <size>
                <width>16777215</width>
@@ -243,6 +235,9 @@
            </property>
            <item>
             <widget class="QToolButton" name="startMeasurementsButton">
+             <property name="toolTip">
+              <string>Start automatic measurement of all selected speeds</string>
+             </property>
              <property name="minimumSize">
               <size>
                <width>32</width>
@@ -266,6 +261,9 @@
            </item>
            <item>
             <widget class="QToolButton" name="moveToPrevSpeedButton">
+             <property name="toolTip">
+              <string>Measure the previous speed</string>
+             </property>
              <property name="minimumSize">
               <size>
                <width>32</width>
@@ -294,6 +292,9 @@
            </item>
            <item>
             <widget class="QToolButton" name="moveToNextSpeedButton">
+             <property name="toolTip">
+              <string>Measure the next speed</string>
+             </property>
              <property name="minimumSize">
               <size>
                <width>32</width>
@@ -317,6 +318,9 @@
            </item>
            <item>
             <widget class="QToolButton" name="clearAllResultsButton">
+             <property name="toolTip">
+              <string>Clear measurement results of all speeds</string>
+             </property>
              <property name="minimumSize">
               <size>
                <width>32</width>
@@ -340,6 +344,9 @@
            </item>
            <item>
             <widget class="QToolButton" name="stopCurrentSpeedMeasurementButton">
+             <property name="toolTip">
+              <string>Stop the current measurement</string>
+             </property>
              <property name="minimumSize">
               <size>
                <width>32</width>
@@ -435,14 +442,27 @@
     <property name="title">
      <string>File</string>
     </property>
-    <addaction name="actionSave_Current_Session"/>
-    <addaction name="actionRestore_Session"/>
+    <widget class="QMenu" name="menuRecentSessions">
+     <property name="title">
+      <string>Recent Sessions</string>
+     </property>
+     <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/assets/list-timeline.png</normaloff>:/assets/list-timeline.png</iconset>
+   </property>
+    </widget>
+    <addaction name="actionNew_Session"/>
+    <addaction name="actionOpen_Session"/>
+    <addaction name="menuRecentSessions"/>
+    <addaction name="separator"/>
+    <addaction name="actionSave_Session"/>
+    <addaction name="actionSave_Session_As"/>
+    <addaction name="actionSave_Session_Copy"/>
     <addaction name="separator"/>
      <addaction name="actionSave_PDF_Report"/>
      <addaction name="actionSave_HTML_Report"/>
+     <addaction name="actionExport_CSV"/>
      <addaction name="actionPrint_Report"/>
-     <addaction name="separator"/>
-     <addaction name="actionReport_Settings"/>
      <addaction name="separator"/>
      <addaction name="actionExit"/>
     </widget>
@@ -454,6 +474,14 @@
     <addaction name="separator"/>
     <addaction name="actionFirmware_Update"/>
    </widget>
+   <widget class="QMenu" name="menuSettings">
+    <property name="title">
+     <string>Settings</string>
+    </property>
+    <addaction name="actionDate_Format"/>
+    <addaction name="actionReport_Style"/>
+    <addaction name="actionWarn_Fail_Conditions"/>
+   </widget>
    <widget class="QMenu" name="menuHelp">
     <property name="title">
      <string>Help</string>
@@ -462,6 +490,7 @@
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuDevice"/>
+   <addaction name="menuSettings"/>
    <addaction name="menuHelp"/>
   </widget>
   <widget class="QToolBar" name="mainToolBar">
@@ -478,6 +507,7 @@
    <addaction name="separator"/>
    <addaction name="actionSave_PDF_Report"/>
    <addaction name="actionSave_HTML_Report"/>
+   <addaction name="actionExport_CSV"/>
    <addaction name="actionPrint_Report"/>
   </widget>
   <widget class="QStatusBar" name="statusBar"/>
@@ -485,6 +515,9 @@
     <property name="icon">
     <iconset resource="resources.qrc">
      <normaloff>:/assets/info.png</normaloff>:/assets/info.png</iconset>
+   </property>
+   <property name="toolTip">
+    <string>About this application</string>
    </property>
    <property name="text">
     <string>About</string>
@@ -495,6 +528,9 @@
     <iconset resource="resources.qrc">
      <normaloff>:/assets/file-pdf.png</normaloff>:/assets/file-pdf.png</iconset>
    </property>
+   <property name="toolTip">
+    <string>Export the report as a PDF file</string>
+   </property>
    <property name="text">
     <string>Save PDF Report</string>
    </property>
@@ -504,14 +540,32 @@
     <iconset resource="resources.qrc">
      <normaloff>:/assets/html-file.png</normaloff>:/assets/html-file.png</iconset>
    </property>
+   <property name="toolTip">
+    <string>Export the report as an HTML file</string>
+   </property>
    <property name="text">
     <string>Save HTML Report</string>
+   </property>
+  </action>
+  <action name="actionExport_CSV">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/assets/file-csv.png</normaloff>:/assets/file-csv.png</iconset>
+   </property>
+   <property name="toolTip">
+    <string>Export measurement results as a CSV file</string>
+   </property>
+   <property name="text">
+    <string>Export CSV...</string>
    </property>
   </action>
   <action name="actionPrint_Report">
    <property name="icon">
     <iconset resource="resources.qrc">
      <normaloff>:/assets/print.png</normaloff>:/assets/print.png</iconset>
+   </property>
+   <property name="toolTip">
+    <string>Print the report</string>
    </property>
    <property name="text">
     <string>Print Report</string>
@@ -525,6 +579,9 @@
     <iconset resource="resources.qrc">
      <normaloff>:/assets/upload.png</normaloff>:/assets/upload.png</iconset>
    </property>
+   <property name="toolTip">
+    <string>Update the device firmware from a .bin file</string>
+   </property>
    <property name="text">
     <string>Firmware Update</string>
    </property>
@@ -534,26 +591,83 @@
     <iconset resource="resources.qrc">
      <normaloff>:/assets/plug-connection.png</normaloff>:/assets/plug-connection.png</iconset>
    </property>
+   <property name="toolTip">
+    <string>Connect to or reconnect the ST-2 device</string>
+   </property>
    <property name="text">
     <string>Connect To Device</string>
    </property>
   </action>
-  <action name="actionSave_Current_Session">
+  <action name="actionNew_Session">
   <property name="icon">
     <iconset resource="resources.qrc">
-     <normaloff>:/assets/disk.png</normaloff>:/assets/disk.png</iconset>
+     <normaloff>:/assets/add-document.png</normaloff>:/assets/add-document.png</iconset>
+   </property>
+   <property name="toolTip">
+    <string>Start a new measurement session</string>
    </property>
    <property name="text">
-    <string>Save Current Session</string>
+    <string>New Session</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+N</string>
    </property>
   </action>
-  <action name="actionRestore_Session">
+  <action name="actionOpen_Session">
   <property name="icon">
     <iconset resource="resources.qrc">
      <normaloff>:/assets/folder-open.png</normaloff>:/assets/folder-open.png</iconset>
    </property>
+   <property name="toolTip">
+    <string>Open a previously saved session</string>
+   </property>
    <property name="text">
-    <string>Restore Session</string>
+    <string>Open Session...</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+O</string>
+   </property>
+  </action>
+  <action name="actionSave_Session">
+  <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/assets/disk.png</normaloff>:/assets/disk.png</iconset>
+   </property>
+   <property name="toolTip">
+    <string>Save the current session</string>
+   </property>
+   <property name="text">
+    <string>Save Session</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
+   </property>
+  </action>
+  <action name="actionSave_Session_As">
+  <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/assets/disk.png</normaloff>:/assets/disk.png</iconset>
+   </property>
+   <property name="toolTip">
+    <string>Save the session to a new file</string>
+   </property>
+   <property name="text">
+    <string>Save Session As...</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+S</string>
+   </property>
+  </action>
+  <action name="actionSave_Session_Copy">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/assets/disk.png</normaloff>:/assets/disk.png</iconset>
+   </property>
+   <property name="toolTip">
+    <string>Save a copy without changing the current file</string>
+   </property>
+   <property name="text">
+    <string>Save A Copy...</string>
    </property>
   </action>
   <action name="actionExit">
@@ -561,17 +675,47 @@
     <iconset resource="resources.qrc">
      <normaloff>:/assets/exit.png</normaloff>:/assets/exit.png</iconset>
   </property>
+   <property name="toolTip">
+    <string>Exit the application</string>
+   </property>
    <property name="text">
     <string>Exit</string>
    </property>
   </action>
-  <action name="actionReport_Settings">
+  <action name="actionDate_Format">
+  <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/assets/calendar-clock.png</normaloff>:/assets/calendar-clock.png</iconset>
+   </property>
+   <property name="toolTip">
+    <string>Choose the date and time format used in reports, exports and file names</string>
+   </property>
+   <property name="text">
+    <string>Date Format…</string>
+   </property>
+  </action>
+  <action name="actionReport_Style">
   <property name="icon">
     <iconset resource="resources.qrc">
      <normaloff>:/assets/document-gear.png</normaloff>:/assets/document-gear.png</iconset>
    </property>
+   <property name="toolTip">
+    <string>Edit report style profiles (colors, fonts, logo)</string>
+   </property>
    <property name="text">
-    <string>Report Settings</string>
+    <string>Report Style</string>
+   </property>
+  </action>
+  <action name="actionWarn_Fail_Conditions">
+  <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/assets/web-test.png</normaloff>:/assets/web-test.png</iconset>
+   </property>
+   <property name="toolTip">
+    <string>Edit the PASS/WARN/FAIL conditions per speed range</string>
+   </property>
+   <property name="text">
+    <string>WARN/FAIL conditions</string>
    </property>
   </action>
  </widget>

@@ -6,7 +6,7 @@ import sys
 import base64
 import msvcrt
 
-PORT = 'COM40'
+PORT = 'COM59'
 BAUD_RATE = 115200
 
 # Enable ANSI escape sequences on Windows
@@ -286,7 +286,7 @@ def test_firmware_update(ser):
         wait_for_esc(ser)
         return
 
-    chunk_size = 48
+    chunk_size = 64
     file_size = os.path.getsize(file_path)
     
     print(f"\nPreparing for update...")
@@ -388,8 +388,11 @@ def test_firmware_update(ser):
                                         print(f"\n\n[WRITE ERROR] {resp.get('message', 'Failed to write to flash')}")
                                         wait_for_esc(ser)
                                         return
+                                    else:
+                                        # Выводим любые другие ответы (включая отладочные)
+                                        print(f"\n[DEVICE] {line}")
                             except json.JSONDecodeError:
-                                pass 
+                                print(f"\n[DEVICE RAW] {line}")
                     else:
                         time.sleep(0.005)
                         

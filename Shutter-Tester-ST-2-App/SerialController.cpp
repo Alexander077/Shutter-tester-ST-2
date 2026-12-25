@@ -29,8 +29,10 @@ SerialController::SerialController(QObject *parent)
     connect(&m_serial, &QSerialPort::errorOccurred, this, &SerialController::handleError);
     connect(&m_ackTimer, &QTimer::timeout, this, &SerialController::onAckTimeout);
     connect(&m_echoTimer, &QTimer::timeout, this, &SerialController::onEchoTimeout);
+    connect(&m_linkCheckTimer, &QTimer::timeout, this, &SerialController::checkPortPresence);
     m_ackTimer.setSingleShot(true);
     m_echoTimer.setSingleShot(true);
+    m_linkCheckTimer.setInterval(700);
     refreshPorts();
 }
 
@@ -71,6 +73,11 @@ QString SerialController::swVersion() const
     return m_swVersion;
 }
 
+QString SerialController::deviceSerialNumber() const
+{
+    return m_deviceSerialNumber;
+}
+
 void SerialController::refreshPorts()
 {
     QStringList ports;
@@ -87,6 +94,7 @@ void SerialController::refreshPorts()
 
 void SerialController::connectToPort(const QString &portName)
 {
+    m_linkCheckTimer.stop();
     if (m_serial.isOpen()) {
         m_serial.close();
         m_echoTimer.stop();
@@ -113,10 +121,12 @@ void SerialController::connectToPort(const QString &portName)
         m_deviceName.clear();
         m_hwVersion.clear();
         m_swVersion.clear();
+        m_deviceSerialNumber.clear();
         emit deviceInfoChanged();
         
-        // Start echo timer (3 seconds timeout)
-        m_echoTimer.start(3000);
+        // Start echo timer (1 second timeout)
+        m_echoTimer.start(1000);
+        m_linkCheckTimer.start();
         requestEcho();
     } else {
         emit errorOccurred(m_serial.errorString());
@@ -125,6 +135,7 @@ void SerialController::connectToPort(const QString &portName)
 
 void SerialController::disconnectPort()
 {
+    m_linkCheckTimer.stop();
     if (m_serial.isOpen()) {
         m_serial.close();
         m_echoTimer.stop();
@@ -133,6 +144,7 @@ void SerialController::disconnectPort()
         m_deviceName.clear();
         m_hwVersion.clear();
         m_swVersion.clear();
+        m_deviceSerialNumber.clear();
         m_connectedPortName.clear();
         emit deviceInfoChanged();
     }
@@ -281,9 +293,26 @@ void SerialController::onEchoTimeout()
     m_deviceName.clear();
     m_hwVersion.clear();
     m_swVersion.clear();
+    m_deviceSerialNumber.clear();
     m_connectedPortName.clear();
     emit deviceInfoChanged();
     emit echoResponseReceived(false, QString(), QString(), QString());
+}
+
+void SerialController::checkPortPresence()
+{
+    if (!m_serial.isOpen() || m_connectedPortName.isEmpty())
+        return;
+
+    const auto ports = QSerialPortInfo::availablePorts();
+    for (const QSerialPortInfo &info : ports) {
+        if (info.portName() == m_connectedPortName)
+            return;
+    }
+
+    // The COM port is gone - the cable was unplugged from the tester
+    emit errorOccurred(QString("Device disconnected: %1").arg(m_connectedPortName));
+    disconnectPort();
 }
 
 void SerialController::finishFirmwareUpdate(bool success, const QString &message)
@@ -348,13 +377,20 @@ void SerialController::processLine(const QByteArray &line)
             m_deviceName = obj["deviceName"].toString();
             m_hwVersion = obj["hwVersion"].toString();
             m_swVersion = obj["swVersion"].toString();
+            m_deviceSerialNumber = obj["deviceSerialNumber"].toString();
             m_connectedPortName = m_pendingPortName;
             emit deviceInfoChanged();
             emit echoResponseReceived(true, m_deviceName, m_hwVersion, m_swVersion);
         } else {
+            m_linkCheckTimer.stop();
             m_serial.close();
+            m_deviceName.clear();
+            m_hwVersion.clear();
+            m_swVersion.clear();
+            m_deviceSerialNumber.clear();
             m_connectedPortName.clear();
             emit isConnectedChanged();
+            emit deviceInfoChanged();
             emit echoResponseReceived(false, QString(), QString(), QString());
         }
     } else if (cmd == "API_REQUEST_LIGHT_SETUP") {

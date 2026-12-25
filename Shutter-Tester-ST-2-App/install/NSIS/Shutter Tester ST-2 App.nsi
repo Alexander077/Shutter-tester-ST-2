@@ -7,7 +7,13 @@
 !define PRODUCT_WEB_SITE "https://github.com/Alexander077/Shutter-Tester-ST-2"
 !define PRODUCT_DIR_REGKEY "Software\Microsoft\Windows\CurrentVersion\App Paths\Shutter Tester ST-2 App.exe"
 !define PRODUCT_UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCT_NAME}"
-!define PRODUCT_UNINST_ROOT_KEY "HKLM"
+!define PRODUCT_UNINST_ROOT_KEY "HKCU"
+
+RequestExecutionLevel user
+
+Function .onInit
+  SetShellVarContext current
+FunctionEnd
 
 ; MUI 1.67 compatible ------
 !include "MUI.nsh"
@@ -38,9 +44,9 @@
 ; MUI end ------
 
 Name "${PRODUCT_NAME} ${PRODUCT_VERSION}"
-OutFile "..\..\dist\Shutter Tester ST-2 App v0.9.0 Alpha Setup.exe"
-InstallDir "$PROGRAMFILES\Shutter Tester ST-2 App"
-InstallDirRegKey HKLM "${PRODUCT_DIR_REGKEY}" ""
+OutFile "..\..\dist\Shutter Tester ST-2 App v0.9.0 Setup.exe"
+InstallDir "$LOCALAPPDATA\Shutter Tester ST-2 App"
+InstallDirRegKey HKCU "${PRODUCT_DIR_REGKEY}" ""
 ShowInstDetails show
 ShowUnInstDetails show
 
@@ -81,7 +87,7 @@ Section "MainSection" SEC01
   File "..\payload\Qt6Widgets.dll"
   File "..\payload\Qt6PrintSupport.dll"
   File "..\payload\Shutter Tester ST-2 App.exe"
-  File "..\payload\report_style_configs.json"
+  File "..\payload\default_report_style_config.json"
   CreateDirectory "$SMPROGRAMS\Shutter Tester ST-2 App"
   CreateShortCut "$SMPROGRAMS\Shutter Tester ST-2 App\Shutter Tester ST-2 App.lnk" "$INSTDIR\Shutter Tester ST-2 App.exe"
   CreateShortCut "$DESKTOP\Shutter Tester ST-2 App.lnk" "$INSTDIR\Shutter Tester ST-2 App.exe"
@@ -134,7 +140,7 @@ SectionEnd
 
 Section -Post
   WriteUninstaller "$INSTDIR\uninst.exe"
-  WriteRegStr HKLM "${PRODUCT_DIR_REGKEY}" "" "$INSTDIR\Shutter Tester ST-2 App.exe"
+  WriteRegStr HKCU "${PRODUCT_DIR_REGKEY}" "" "$INSTDIR\Shutter Tester ST-2 App.exe"
   WriteRegStr ${PRODUCT_UNINST_ROOT_KEY} "${PRODUCT_UNINST_KEY}" "DisplayName" "$(^Name)"
   WriteRegStr ${PRODUCT_UNINST_ROOT_KEY} "${PRODUCT_UNINST_KEY}" "UninstallString" "$INSTDIR\uninst.exe"
   WriteRegStr ${PRODUCT_UNINST_ROOT_KEY} "${PRODUCT_UNINST_KEY}" "DisplayIcon" "$INSTDIR\Shutter Tester ST-2 App.exe"
@@ -150,11 +156,21 @@ Function un.onUninstSuccess
 FunctionEnd
 
 Function un.onInit
+  SetShellVarContext current
   MessageBox MB_ICONQUESTION|MB_YESNO|MB_DEFBUTTON2 "Are you sure you want to completely remove $(^Name) and all of its components?" IDYES +2
   Abort
 FunctionEnd
 
 Section Uninstall
+  ; Per-user settings (QSettings registry key and the report styles stored in
+  ; %APPDATA%\ShutterTester\ST-2 App) are removed only on explicit consent.
+  MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "Delete application settings as well?$\r$\n$\r$\nThis removes all preferences and the report styles you created.$\r$\nThis action cannot be undone." /SD IDNO IDNO skipUserData
+  RMDir /r "$APPDATA\ShutterTester\ST-2 App"
+  RMDir "$APPDATA\ShutterTester"
+  DeleteRegKey HKCU "Software\ShutterTester\ST-2 App"
+  DeleteRegKey /ifempty HKCU "Software\ShutterTester"
+skipUserData:
+
   Delete "$INSTDIR\${PRODUCT_NAME}.url"
   Delete "$INSTDIR\uninst.exe"
   Delete "$INSTDIR\translations\qt_zh_TW.qm"
@@ -202,6 +218,7 @@ Section Uninstall
   Delete "$INSTDIR\Qt6Gui.dll"
   Delete "$INSTDIR\Qt6Core.dll"
   Delete "$INSTDIR\Qt6Charts.dll"
+  Delete "$INSTDIR\Qt6PrintSupport.dll"
   Delete "$INSTDIR\platforms\qwindows.dll"
   Delete "$INSTDIR\opengl32sw.dll"
   Delete "$INSTDIR\networkinformation\qnetworklistmanager.dll"
@@ -216,7 +233,7 @@ Section Uninstall
   Delete "$INSTDIR\generic\qtuiotouchplugin.dll"
   Delete "$INSTDIR\D3Dcompiler_47.dll"
   Delete "$INSTDIR\assets\st2_fp_report_template.html"
-  Delete "$INSTDIR\report_style_configs.json"
+  Delete "$INSTDIR\default_report_style_config.json"
 
   Delete "$SMPROGRAMS\Shutter Tester ST-2 App\Uninstall.lnk"
   Delete "$SMPROGRAMS\Shutter Tester ST-2 App\Website.lnk"
@@ -236,6 +253,6 @@ Section Uninstall
   RMDir "$INSTDIR"
 
   DeleteRegKey ${PRODUCT_UNINST_ROOT_KEY} "${PRODUCT_UNINST_KEY}"
-  DeleteRegKey HKLM "${PRODUCT_DIR_REGKEY}"
+  DeleteRegKey HKCU "${PRODUCT_DIR_REGKEY}"
   SetAutoClose true
 SectionEnd

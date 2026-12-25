@@ -28,10 +28,10 @@ file(GLOB_RECURSE ASSET_FILES "assets/*")
 # 2. Set path inside macOS bundle (Contents/Resources/assets)
 set_source_files_properties(${ASSET_FILES} PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/assets")
 
-# 3. Include report_style_configs.json in macOS bundle (Contents/MacOS — next to the binary)
+# 3. Include default_report_style_config.json in macOS bundle (Contents/MacOS — next to the binary)
 if(APPLE)
-    set_source_files_properties("${CMAKE_SOURCE_DIR}/report_style_configs.json" PROPERTIES MACOSX_PACKAGE_LOCATION "MacOS")
-    set(REPORT_STYLE_CONFIG_SOURCE "${CMAKE_SOURCE_DIR}/report_style_configs.json")
+    set_source_files_properties("${CMAKE_SOURCE_DIR}/default_report_style_config.json" PROPERTIES MACOSX_PACKAGE_LOCATION "MacOS")
+    set(REPORT_STYLE_CONFIG_SOURCE "${CMAKE_SOURCE_DIR}/default_report_style_config.json")
 else()
     set(REPORT_STYLE_CONFIG_SOURCE "")
 endif()
@@ -46,14 +46,30 @@ qt_add_executable(appShutterTesterApp
     SerialController.h
     FirmwareUpdateDialog.cpp
     FirmwareUpdateDialog.h
-    LightSetupDialog.cpp
-    LightSetupDialog.h
+    MeasurementErrorDialog.cpp
+    MeasurementErrorDialog.h
+    LightSetupLevels.cpp
+    LightSetupLevels.h
     ConnectionDialog.cpp
     ConnectionDialog.h
     ReportSettingsDialog.cpp
     ReportSettingsDialog.h
     ReportStyleSelectionDialog.cpp
     ReportStyleSelectionDialog.h
+    ReportStyleStore.cpp
+    ReportStyleStore.h
+    CsvExportDialog.cpp
+    CsvExportDialog.h
+    StatusRules.cpp
+    StatusRules.h
+    WarnFailSettingsDialog.cpp
+    WarnFailSettingsDialog.h
+    ReportChartStyle.cpp
+    ReportChartStyle.h
+    AppDateTime.cpp
+    AppDateTime.h
+    DateFormatDialog.cpp
+    DateFormatDialog.h
     resources.qrc
     ${PLATFORM_SOURCES}
     ${ASSET_FILES}
@@ -75,12 +91,12 @@ if(NOT APPLE)
         "$<TARGET_FILE_DIR:appShutterTesterApp>/assets"
         COMMENT "Copying assets directory to build output..."
     )
-    # Copy report_style_configs.json to build output (next to executable)
+    # Copy default_report_style_config.json to build output (next to executable)
     add_custom_command(TARGET appShutterTesterApp POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy
-        "${CMAKE_CURRENT_SOURCE_DIR}/report_style_configs.json"
-        "$<TARGET_FILE_DIR:appShutterTesterApp>/report_style_configs.json"
-        COMMENT "Copying report_style_configs.json to build output..."
+        "${CMAKE_CURRENT_SOURCE_DIR}/default_report_style_config.json"
+        "$<TARGET_FILE_DIR:appShutterTesterApp>/default_report_style_config.json"
+        COMMENT "Copying default_report_style_config.json to build output..."
     )
 endif()
 

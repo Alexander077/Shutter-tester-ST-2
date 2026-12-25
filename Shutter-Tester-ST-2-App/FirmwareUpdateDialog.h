@@ -37,6 +37,9 @@ public:
     explicit FirmwareUpdateDialog(SerialController *controller, QWidget *parent = nullptr);
     ~FirmwareUpdateDialog();
 
+public slots:
+    void reject() override;
+
 private slots:
     void onBrowseClicked();
     void onUpdateClicked();
@@ -44,12 +47,19 @@ private slots:
     void onStatus(const QString &status);
     void onFinished(bool success, const QString &message);
     void onConnectedChanged();
+    void onErrorOccurred(const QString &message);
 
 private:
+    bool confirmStopUpdate();
+
     SerialController *m_controller;
     QLineEdit *m_filePathEdit;
     QPushButton *m_browseButton;
     QPushButton *m_updateButton;
+    QPushButton *m_closeButton;
     QProgressBar *m_progressBar;
     QLabel *m_statusLabel;
+    bool m_updating = false;
+    bool m_cancelRequested = false;
+    bool m_closeAfterCancel = false;
 };

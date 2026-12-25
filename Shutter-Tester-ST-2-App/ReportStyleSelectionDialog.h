@@ -20,15 +20,28 @@
 #include <QComboBox>
 #include <QPushButton>
 #include <QCheckBox>
+#include <QSpinBox>
+#include <QTableWidget>
 #include <QJsonObject>
 #include <QJsonArray>
+#include <QMap>
+#include <QSet>
+#include <QPair>
+#include <QList>
 
 class ReportStyleSelectionDialog : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit ReportStyleSelectionDialog(bool showCurtainOptions = false, QWidget *parent = nullptr);
+    // speeds:           (table row, speed label) pairs shown as matrix rows
+    // params:           (paramDefs index, "short\nfull (unit)") pairs shown as matrix columns
+    // availableParams:  table row -> set of parameter indices that have enough data for a chart
+    explicit ReportStyleSelectionDialog(const QList<QPair<int, QString>> &speeds,
+                                        const QList<QPair<int, QString>> &params,
+                                        const QMap<int, QSet<int>> &availableParams,
+                                        bool showCurtainOptions = false,
+                                        QWidget *parent = nullptr);
     ~ReportStyleSelectionDialog();
 
     // Returns the selected profile name, or empty string if cancelled
@@ -43,8 +56,23 @@ public:
     // Speed row rendering options
     bool renderUntestedSpeedRows() const;
 
+    // Charts selected for the report: table row -> set of paramDefs indices
+    QMap<int, QSet<int>> chartSelection() const;
+
+public slots:
+    void accept() override;
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
 private:
     void loadConfigs();
+    void buildChartMatrix();
+    void setAllChartsChecked(bool checked);
+    void toggleChartsInColumn(int column);
+    void toggleChartsInRow(int row);
+    void loadSavedChartSelection();
+    void saveChartSelection() const;
 
     QComboBox *m_profileCombo;
     QPushButton *m_okBtn;
@@ -52,5 +80,12 @@ private:
     QCheckBox *m_printCurtainTableCheckbox = nullptr;
     QCheckBox *m_curtainTableSecondPageCheckbox = nullptr;
     QCheckBox *m_renderUntestedSpeedRowsCheckbox = nullptr;
+
+    // Chart selection matrix data
+    QList<QPair<int, QString>> m_speeds;
+    QList<QPair<int, QString>> m_params;
+    QMap<int, QSet<int>> m_availableParams;
+    QTableWidget *m_chartTable = nullptr;
+
     QJsonArray m_configs;
 };

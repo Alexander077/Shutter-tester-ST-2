@@ -22,16 +22,16 @@ body {
     margin-right: 10px;
 }
 .header-title {
-    font-size: 15pt;
+    font-size: {{HEADER_TITLE_FONT_SIZE}};
     font-weight: bold;
     margin-bottom: 2px;
 }
 .header-sub {
-    font-size: 8pt;
+    font-size: {{HEADER_SUB_FONT_SIZE}};
     color: {{SECONDARY_FONT_COLOR}};
 }
 .header-meta {
-    font-size: 7pt;
+    font-size: {{HEADER_META_FONT_SIZE}};
     line-height: 1.5;
 }
 .accent-border {
@@ -54,14 +54,12 @@ body {
 .section-label {
     background-color: #2d2d44;
     color: {{SECONDARY_FONT_COLOR}};
-    font-size: 7pt;
     font-weight: bold;
     padding: 3px 10px;
 }
 .section-label-fp {
     background-color: #263238;
     color: {{SECONDARY_FONT_COLOR}};
-    font-size: 7pt;
     font-weight: bold;
     padding: 3px 10px;
 }
@@ -69,26 +67,26 @@ body {
 /* INFO GRID */
 .info-grid td {
     padding-bottom: 0px;
-    font-size: 8.5pt;
+    font-size: {{INSTRUMENT_ID_VALUE_FONT_SIZE}};
     padding-top: 0px
 }
 .info-grid tr:last-child .field-value {
     border-bottom: none;
 }
 .field-label {
-    font-size: 6.2pt;
+    font-size: {{INSTRUMENT_ID_LABEL_FONT_SIZE}};
     color: {{INSTRUMENT_ID_LABEL_FONT_COLOR}};
     text-transform: uppercase;
 }
 .field-value {
     font-weight: bold;
-    color: #1a1a1e;
+    color: {{INSTRUMENT_ID_VALUE_FONT_COLOR}};
     display: inline-block;
     width: 100%;
 }
 
 .field-value-underline {
-    background-color:  #2c2518;
+    background-color:  {{INSTRUMENT_ID_DIVIDER_FONT_COLOR}};
     padding-bottom: 0;
     margin: 0;
     display: block;
@@ -100,13 +98,13 @@ body {
 .main-table {
     border-collapse: collapse;
     margin-top: 5px;
-    font-size: {{TABLES_FONT_SIZE}};
+    font-size: {{SHUTTER_SPEEDS_TABLE_FONT_SIZE}};
     text-align: center;
 }
 .main-table th {
     background-color: #2d2d44;
     color: {{PRIMARY_FONT_COLOR}};
-    font-size: 6.8pt;
+    font-size: {{SHUTTER_SPEEDS_HEADER_FONT_SIZE}};
     font-weight: bold;
     border: 1px solid #c8c0b0;
     border-bottom: 2px solid {{SECONDARY_FONT_COLOR}};
@@ -124,14 +122,14 @@ body {
 .ct-table {
     border-collapse: collapse;
     margin-top: 5px;
-    font-size: {{TABLES_FONT_SIZE}};
+    font-size: {{CURTAIN_TABLE_FONT_SIZE}};
     text-align: center;
     border: 1px solid #b0bec5;
 }
 .ct-table th {
     background-color: #263238;
     color: {{PRIMARY_FONT_COLOR}};
-    font-size: 8pt;
+    font-size: {{CURTAIN_TABLE_HEADER_FONT_SIZE}};
     font-weight: bold;
     border: 1px solid #b0bec5;
     padding: {{TABLES_CELL_PADDING}};
@@ -147,7 +145,7 @@ body {
 
 .ct-unit {
     color: {{SECONDARY_FONT_COLOR}};
-    font-size: 5.5pt;
+    font-size: {{CURTAIN_TABLE_UNIT_FONT_SIZE}};
     font-weight: normal;
 }
 
@@ -173,13 +171,13 @@ body {
 .badge-uni {
     background-color: #e8f5e9;
     color: #2e7d32;
-    font-size: 6.8pt;
+    font-size: {{BADGE_FONT_SIZE}};
     font-weight: bold;
     padding: 2px 4px;
 }
 .pill {
     display: inline-block;
-    font-size: 7pt;
+    font-size: {{PILL_FONT_SIZE}};
     font-weight: bold;
     padding: 2px 6px;
     text-align: center;
@@ -191,17 +189,17 @@ body {
     padding: 8px 15px;
 }
 .verdict-title {
-    font-size: 10pt;
+    font-size: {{STATUS_TITLE_FONT_SIZE}};
     font-weight: bold;
 }
 .verdict-stats {
-    font-size: 7.5pt;
+    font-size: {{STATUS_STATS_FONT_SIZE}};
     color: #1a1a1e;
 }
 
 /* REMARKS */
 .remarks-text {
-    font-size: 7.5pt;
+    font-size: {{REMARKS_FONT_SIZE}};
     color: #1a1a1e;
     margin-top: 5px;
 }
@@ -210,7 +208,7 @@ body {
 .sig-block {
     border-top: 0.5px solid #c8c0b0;
     padding-top: 3px;
-    font-size: 6pt;
+    font-size: {{SIG_FONT_SIZE}};
     color: {{INSTRUMENT_ID_LABEL_FONT_COLOR}};
     text-align: center;
 }
@@ -219,20 +217,20 @@ body {
 .footer-td-left {
     background-color: #1c1c2e;
     padding: 8px 15px;
-    font-size: 5.8pt;
+    font-size: {{FOOTER_FONT_SIZE}};
     color: #666680;
 }
 .footer-td-right {
     background-color: #1c1c2e;
     padding: 8px 15px;
-    font-size: 5.8pt;
+    font-size: {{FOOTER_FONT_SIZE}};
     color: {{SECONDARY_FONT_COLOR}};
     text-align: right;
 }
 
 /* FP NOTE */
 .fp-note {
-    font-size: 5.8pt;
+    font-size: {{FP_NOTE_FONT_SIZE}};
     color: {{INSTRUMENT_ID_LABEL_FONT_COLOR}};
     margin-top: 4px;
 }
@@ -250,11 +248,12 @@ body {
           </td>
           <td valign="middle">
             <div class="header-title">SHUTTER SPEED TEST REPORT</div>
-            <div class="header-sub">ST-2 Tester &nbsp;&middot;&nbsp; Focal Plane Analysis &nbsp;&middot;&nbsp; Horizontal Travel</div>
+            <div class="header-sub">ST-2 Tester &nbsp;&middot;&nbsp; {{SHUTTER_TYPE}} &nbsp;&middot;&nbsp; {{FRAME_FORMAT}}</div>
           </td>
           <td align="right" valign="middle" class="header-meta">
-            {{DATE}}<br>
-            Firmware: {{FIRMWARE}}<br>
+            {{MEASUREMENT_DATE}}<br>
+            Tester S/N: {{DEVICE_SERIAL}}<br>
+            Firmware: {{FIRMWARE}} &nbsp;&middot;&nbsp; HW: {{HARDWARE}}<br>
             App: ST-2 App {{APP_VERSION}}
           </td>
         </tr>
@@ -268,7 +267,7 @@ body {
   <tr>
     <td class="section-panel">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
-        <tr><td class="section-label">&#9632; INSTRUMENT IDENTIFICATION</td></tr>
+        <tr><td class="section-label" style="font-size:{{INSTRUMENT_ID_SECTION_LABEL_FONT_SIZE}};">&#9632; INSTRUMENT IDENTIFICATION</td></tr>
       </table>
       <table width="100%" cellpadding="5" cellspacing="0" border="0" class="info-grid" style="margin-top:5px;">
         <tr>
@@ -285,32 +284,20 @@ body {
         </tr>
         <tr>
           <td>
-            <div class="field-label">Shutter Name</div>
-            <div class="field-value">{{SHUTTER_NAME}}</div>
-            <hr class="field-value-underline">
-          </td>
-          <td>
             <div class="field-label">Shutter Type</div>
             <div class="field-value">{{SHUTTER_TYPE}}</div>
             <hr class="field-value-underline">
           </td>
-        </tr>
-        <tr>
           <td>
             <div class="field-label">Frame Format</div>
             <div class="field-value">{{FRAME_FORMAT}}</div>
             <hr class="field-value-underline">
           </td>
-          <td>
-            <div class="field-label">Speed Series</div>
-            <div class="field-value">{{SPEED_SERIES}}</div>
-            <hr class="field-value-underline">
-          </td>
         </tr>
         <tr>
           <td>
-            <div class="field-label">Technician</div>
-            <div class="field-value">{{TECHNICIAN}}</div>
+            <div class="field-label">Speed Series</div>
+            <div class="field-value">{{SPEED_SERIES}}</div>
             <hr class="field-value-underline">
           </td>
           <td>
@@ -329,21 +316,21 @@ body {
     <td class="section-panel">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
-          <td class="section-label">&#9632; SHUTTER SPEED MEASUREMENTS</td>
-          <td align="right" class="section-label">Acceptance Tolerance: {{TOLERANCE}}</td>
+          <td class="section-label" style="font-size:{{SHUTTER_SPEEDS_SECTION_LABEL_FONT_SIZE}};">&#9632; SHUTTER SPEED MEASUREMENTS</td>
+          <td align="right" class="section-label" style="font-size:{{SHUTTER_SPEEDS_SECTION_LABEL_FONT_SIZE}};">Thresholds: {{TOLERANCE}}</td>
         </tr>
       </table>
       <table width="100%" cellpadding="0" cellspacing="0" border="0" class="main-table">
         <thead>
           <tr>
             <th style="width:12%;">Nominal</th>
-            <th style="width:13%;">Meas. S1</th>
-            <th style="width:13%;">Meas. S2</th>
-            <th style="width:13%;">Avg (s)</th>
-            <th style="width:12%;">Dev (EV)</th>
-            <th style="width:11%;">Dev (%)</th>
-            <th style="width:12%;">Uniformity</th>
-            <th style="width:14%;">Result</th>
+            <th style="width:12%;">Sen. 1 avg speed<br>time (ms)</th>
+            <th style="width:12%;">Sen. 2 avg speed<br>time (ms)</th>
+            <th style="width:12%;">Avg speed<br>time (ms)</th>
+            <th style="width:10%;">Dev (EV)</th>
+            <th style="width:12%;">CV (EV/%)</th>
+            <th style="width:18%;">Min-Max/Spread (EV)</th>
+            <th style="width:12%;">Result</th>
           </tr>
         </thead>
         <tbody>
@@ -354,30 +341,40 @@ body {
             <td>{{MEASURED_SPEED_S2}}</td>
             <td>{{AVERAGE_SPEED}}</td>
             <td>{{DEVIATION_EV}}</td>
-            <td>{{DEVIATION_PERCENT}}</td>
-            <td><span>{{UNIFORMITY}}</span></td>
+            <td><span>{{CV}}</span></td>
+            <td><span>{{MIN_MAX}}</span></td>
             <td><span class="pill" style="background-color:{{PILL_BG}}; color:{{PILL_COLOR}}; border:0.7px solid {{PILL_BORDER}};">{{SPEED_STATUS_VALUE}}</span></td>
           </tr>
           FOCAL_PLANE_SPEED_ROW_TEMPLATE_END-->
           <!--FOCAL_PLANE_SPEED_ROW_EXAMPLE_START
           <tr>
             <td class="fw-bold">1/500</td>
-            <td>1/451<br>(6.35 ms)</td>
-            <td>1/540<br>(6.54 ms)</td>
-            <td>1/503<br>(6.23 ms)</td>
+            <td>1/157.43<br>(6.352 ms)</td>
+            <td>1/152.88<br>(6.541 ms)</td>
+            <td>1/160.41<br>(6.234 ms)</td>
             <td>0.79</td>
-            <td>2%</td>
-            <td><span>0.45</span></td>
+            <td><span>0.02 / 1.20</span></td>
+            <td><span>-0.01…+0.01<br>0.02</span></td>
             <td><span class="pill" style="background-color:#e8f5e9; color:#2e7d32; border:0.7px solid #2e7d32;">PASS</span></td>
           </tr>
           <tr>
+            <td class="fw-bold">1/250</td>
+            <td>1/224.06<br>(4.463 ms)</td>
+            <td>1/230.73<br>(4.334 ms)</td>
+            <td>1/227.22<br>(4.401 ms)</td>
+            <td>0.14</td>
+            <td><span>0.01 / 0.85</span></td>
+            <td><span>-0.01…+0.01<br>0.02</span></td>
+            <td><span class="pill" style="background-color:#fff8e1; color:#ef6c00; border:0.7px solid #ef6c00;">WARN</span></td>
+          </tr>
+          <tr>
             <td class="fw-bold">1/1000</td>
-            <td>1/451<br>(6.35 ms)</td>
-            <td>1/540<br>(6.54 ms)</td>
-            <td>1/503<br>(6.23 ms)</td>
+            <td>1/157.43<br>(6.352 ms)</td>
+            <td>1/152.88<br>(6.541 ms)</td>
+            <td>1/160.41<br>(6.234 ms)</td>
             <td>0.79</td>
-            <td>2%</td>
-            <td><span>0.45</span></td>
+            <td><span>0.02 / 1.20</span></td>
+            <td><span>-0.01…+0.01<br>0.02</span></td>
             <td><span class="pill" style="background-color:#ffebee; color:#c62828; border:0.7px solid #c62828;">FAIL</span></td>
           </tr>
           FOCAL_PLANE_SPEED_ROW_EXAMPLE_END-->
@@ -396,14 +393,14 @@ NEXT_PAGE_DIVIDER_END-->
   <tr>
     <td class="curtains-section-panel">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
-        <tr><td class="section-label-fp">&#9632; FOCAL PLANE CURTAIN MEASUREMENTS</td></tr>
+        <tr><td class="section-label-fp" style="font-size:{{CURTAIN_TABLE_SECTION_LABEL_FONT_SIZE}};">&#9632; FOCAL PLANE CURTAIN MEASUREMENTS</td></tr>
       </table>
       <table width="100%" cellpadding="0" cellspacing="0" border="0" class="ct-table">
         <thead>
           <tr>
             <th style="width:10%;">Speed</th>
-            <th style="width:15%;">FC Speed<br><span class="ct-unit">mm/ms</span></th>
-            <th style="width:15%;">SC Speed<br><span class="ct-unit">mm/ms</span></th>
+            <th style="width:15%;">FC Speed<br><span class="ct-unit">m/s</span></th>
+            <th style="width:15%;">SC Speed<br><span class="ct-unit">m/s</span></th>
             <th style="width:15%;">FC Time<br><span class="ct-unit">ms</span></th>
             <th style="width:15%;">SC Time<br><span class="ct-unit">ms</span></th>
             <th style="width:15%;">Slit @ S1<br><span class="ct-unit">mm</span></th>
@@ -450,13 +447,26 @@ NEXT_PAGE_DIVIDER_END-->
 </table>
 <!--CURTAINS_DATA_TABLE_END-->
 
+<!--CHARTS_SECTION_START-->
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;">
+  <tr>
+    <td class="section-panel">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr><td class="section-label" style="font-size:{{CHARTS_SECTION_LABEL_FONT_SIZE}};">&#9632; MEASUREMENT CHARTS</td></tr>
+      </table>
+      {{CHARTS_CONTENT}}
+    </td>
+  </tr>
+</table>
+<!--CHARTS_SECTION_END-->
+
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;">
   <tr>
     <td class="verdict-box" style="border:1.2px solid {{STATUS_BORDER_COLOR}}; background-color:{{STATUS_BG_COLOR}};">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td class="verdict-title" style="color:{{STATUS_COLOR}};">OVERALL {{STATUS}}</td>
-          <td align="right" class="verdict-stats">Speeds tested: {{SPEEDS_TESTED}} &nbsp;&nbsp;&nbsp; Passed: {{PASSED_COUNT}} &nbsp;&nbsp;&nbsp; Failed: {{FAILED_COUNT}}</td>
+          <td align="right" class="verdict-stats">Speeds tested: {{SPEEDS_TESTED}} &nbsp;&nbsp;&nbsp; Passed: {{PASSED_COUNT}} &nbsp;&nbsp;&nbsp; Warned: {{WARNED_COUNT}} &nbsp;&nbsp;&nbsp; Failed: {{FAILED_COUNT}}</td>
         </tr>
       </table>
     </td>
@@ -467,7 +477,7 @@ NEXT_PAGE_DIVIDER_END-->
   <tr>
     <td class="section-panel">
       <table width="100%" cellpadding="0" cellspacing="0" border="0">
-        <tr><td class="section-label">&#9632; REMARKS</td></tr>
+        <tr><td class="section-label" style="font-size:{{REMARKS_SECTION_LABEL_FONT_SIZE}};">&#9632; REMARKS</td></tr>
       </table>
       <div class="remarks-text">{{NOTES}}</div>
     </td>

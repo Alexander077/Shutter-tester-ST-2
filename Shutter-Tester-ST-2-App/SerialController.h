@@ -33,6 +33,7 @@ class SerialController : public QObject
     Q_PROPERTY(QString deviceName READ deviceName NOTIFY deviceInfoChanged)
     Q_PROPERTY(QString hwVersion READ hwVersion NOTIFY deviceInfoChanged)
     Q_PROPERTY(QString swVersion READ swVersion NOTIFY deviceInfoChanged)
+    Q_PROPERTY(QString deviceSerialNumber READ deviceSerialNumber NOTIFY deviceInfoChanged)
 
 public:
     explicit SerialController(QObject *parent = nullptr);
@@ -45,6 +46,7 @@ public:
     QString deviceName() const;
     QString hwVersion() const;
     QString swVersion() const;
+    QString deviceSerialNumber() const;
 
 public slots:
     void refreshPorts();
@@ -74,6 +76,7 @@ private slots:
     void handleError(QSerialPort::SerialPortError error);
     void onAckTimeout();
     void onEchoTimeout();
+    void checkPortPresence();
 
 private:
     enum class FirmwareState {
@@ -89,6 +92,7 @@ private:
     QString m_deviceName;
     QString m_hwVersion;
     QString m_swVersion;
+    QString m_deviceSerialNumber;
     QByteArray m_readBuffer;
     FirmwareState m_firmwareState = FirmwareState::Idle;
     std::unique_ptr<QFile> m_firmwareFile;
@@ -96,6 +100,9 @@ private:
     qint64 m_firmwareSentBytes = 0;
     QTimer m_ackTimer;
     QTimer m_echoTimer;
+    // Watches that the COM port still exists: unplugging the cable does not
+    // always produce a QSerialPort error while the port is idle.
+    QTimer m_linkCheckTimer;
     QString m_pendingPortName;
     QString m_connectedPortName;
 

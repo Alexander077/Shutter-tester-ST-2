@@ -47,13 +47,18 @@ ConnectionDialog::ConnectionDialog(SerialController *controller, bool isStartup,
 
     m_portComboBox = new PortComboBox(this);
     m_portComboBox->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    m_portComboBox->setToolTip(tr("Serial port the ST-2 device is connected to"));
     mainLayout->addWidget(m_portComboBox);
 
     QHBoxLayout *buttonLayout = new QHBoxLayout();
     m_connectButton = new QPushButton(tr("Connect"), this);
     m_connectButton->setDefault(true);
-    
+    m_connectButton->setToolTip(tr("Open the selected port and verify the ST-2 device"));
+
     m_skipCancelButton = new QPushButton(isStartup ? tr("Skip") : tr("Cancel"), this);
+    m_skipCancelButton->setToolTip(isStartup
+        ? tr("Continue without connecting to a device")
+        : tr("Cancel and close this dialog"));
 
     buttonLayout->addStretch();
     buttonLayout->addWidget(m_connectButton);

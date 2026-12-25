@@ -1,6 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file>assets/file-pdf.png</file>
+        <file>assets/file-csv.png</file>
         <file>assets/print.png</file>
         <file>assets/html-file.png</file>
         <file>assets/brightness.png</file>
@@ -20,5 +21,8 @@
         <file>assets/document-gear.png</file>
         <file>assets/info.png</file>
         <file>assets/upload.png</file>
+        <file>assets/list-timeline.png</file>
+        <file>assets/calendar-clock.png</file>
+        <file>assets/web-test.png</file>
     </qresource>
 </RCC>
