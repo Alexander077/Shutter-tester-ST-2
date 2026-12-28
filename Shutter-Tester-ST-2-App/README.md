@@ -1,6 +1,6 @@
 # Shutter Tester ST-2 — Desktop Client App
 
-A **Qt 6 / C++ desktop application for Windows** that provides a graphical interface to the **Shutter Tester ST-2** hardware device. It communicates with the device over a USB CDC (COM port) connection using the [Serial API](../serial%20API/docs/serial%20API%20docs.md).
+A **Qt 6 / C++ desktop application for Windows** that provides a graphical interface to the **Shutter Tester ST-2** hardware device ([official website](https://shuttertesters.xyz)). It communicates with the device over a USB CDC (COM port) connection using the [Serial API](../serial%20API/docs/serial%20API%20docs.md).
 
 Current version: **0.9.0**. The Windows installer is distributed through [GitHub Releases](https://github.com/Alexander077/Shutter-Tester-ST-2/releases).
 
